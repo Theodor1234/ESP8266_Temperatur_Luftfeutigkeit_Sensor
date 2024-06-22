@@ -58,7 +58,7 @@ void setup() {
   WiFi.begin(ssid, password);
   delay(500);
   
-  for (int i = 0; i >3, WiFi.status() != WL_CONNECTED; i++ ){
+  for (int i = 0; i <3, WiFi.status() != WL_CONNECTED; i++ ){
     Serial.println(WiFi.status());
     if (WiFi.status() == WL_NO_SHIELD) {
       Serial.println("WL_NO_SHIELD");
@@ -222,12 +222,12 @@ void loop() {
 
 
     //ESP.deepSleep(60e6);
-    ESP.deepSleep(300e6);
+    
     //delay(60000);
     //delay(5000);//5s
   }
-  delay(500);
-
+  
+  ESP.deepSleep(300e6);
   
 
 }
