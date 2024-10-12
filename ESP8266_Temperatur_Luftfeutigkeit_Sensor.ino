@@ -38,7 +38,9 @@ DHT dht6(DHTPIN6, DHTTYPE);
 DHT dht7(DHTPIN7, DHTTYPE);
 
 String ID = "3";
+
 float temp, hum, temperature;
+
 
 void setup() {
   Serial.begin(74880);
@@ -53,12 +55,15 @@ void setup() {
   dht7.begin();
   
 
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
   Serial.print("Connect to Wifi ");
 
   WiFi.begin(ssid, password);
   delay(500);
   
-  for (int i = 0; i <3, WiFi.status() != WL_CONNECTED; i++ ){
+  for (int i = 0; i <40 && WiFi.status() != WL_CONNECTED; i++ ){
     Serial.println(WiFi.status());
     if (WiFi.status() == WL_NO_SHIELD) {
       Serial.println("WL_NO_SHIELD");
@@ -82,15 +87,15 @@ void setup() {
       Serial.println("WL_DISCONNECTED");
     }
 
-    delay(250);
-    Serial.print("!");
+    delay(500);
+    Serial.println(i);
 
   }
 
 
 
   //delay(4000);
-  Serial.println("WiFi connected");
+  Serial.println(WiFi.status());
   Serial.print("IP address: ");
   Serial.println(WiFi.localIP());
 }
@@ -124,6 +129,9 @@ void senden(String Name, float Wert, bool IstTemperatur) {
         // Hier kann mit dem Wert weitergearbeitet werden
         // ist aber nicht unbedingt notwendig
         Serial.println(payload);
+        digitalWrite(LED_BUILTIN, HIGH);
+        delay(100);
+        digitalWrite(LED_BUILTIN, LOW);
       } else {
         // Falls HTTP-Error
         Serial.print("HTTP-Error: " +  String(httpCode));
@@ -147,6 +155,9 @@ void loop() {
 
 
   if (WiFi.status() == WL_CONNECTED) {
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(100);
+    digitalWrite(LED_BUILTIN, LOW);
     for (j = 0;  j < DS18B20.getDeviceCount(); j++) {
 
 
@@ -227,7 +238,10 @@ void loop() {
     //delay(5000);//5s
   }
   
+
   ESP.deepSleep(300e6);
+    delay(5000);
+  Serial.print("deepSleepend");
   
 
 }
