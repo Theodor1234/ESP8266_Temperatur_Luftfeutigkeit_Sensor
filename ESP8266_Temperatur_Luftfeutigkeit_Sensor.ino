@@ -37,13 +37,15 @@ DHT dht5(DHTPIN5, DHTTYPE);
 DHT dht6(DHTPIN6, DHTTYPE);
 DHT dht7(DHTPIN7, DHTTYPE);
 
-String ID = "3";
+String ID = "2";
 
 float temp, hum, temperature;
 
 
 void setup() {
   Serial.begin(74880);
+  delay(500);
+  Serial.print("start");
 
   DS18B20.begin();
   dht0.begin();
@@ -189,59 +191,70 @@ void loop() {
 
 
     }
+    Serial.println("");
+    Serial.println("");
+    Serial.println("");
+    Serial.println("");
+    Serial.println("");
+    Serial.println("");
+    Serial.println("");
+    Serial.println("_________________________________________________________________________");
 
     if ( dht7.readTemperature() > 0 ) {
+      Serial.println("0: " + String(dht7.readTemperature(),2));
       senden("Temperatur"+ID+"Sensor0", dht7.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor0", dht7.readHumidity(),  false);
       Serial.println("_________________");
     }
     
     if ( dht6.readTemperature() > 0 ) {
+      Serial.println("1: " + String(dht6.readTemperature(),2));
       senden("Temperatur"+ID+"Sensor1", dht6.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor1", dht6.readHumidity(),  false);
       Serial.println("_________________");
     }
     if ( dht5.readTemperature() > 0 ) {
+      Serial.println("2: " + String(dht5.readTemperature(),2));
       senden("Temperatur"+ID+"Sensor2", dht5.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor2", dht5.readHumidity(),  false);
       Serial.println("_________________");
     }
 
     if ( dht4.readTemperature() > 0 ) {
+      Serial.println("3: " + String(dht4.readTemperature(),2));
       senden("Temperatur"+ID+"Sensor3", dht4.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor3", dht4.readHumidity(),  false);
       Serial.println("_________________");
     }
 
     if ( dht2.readTemperature() > 0 ) {
+      Serial.println("4: " + String(dht2.readTemperature(),2));
       senden("Temperatur"+ID+"Sensor4", dht2.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor4", dht2.readHumidity(),  false);
       Serial.println("_________________");
     }
 
     if ( dht1.readTemperature() > 0 ) {
+      Serial.println("5: " + String(dht1.readTemperature()));
       senden("Temperatur"+ID+"Sensor5", dht1.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor5", dht1.readHumidity(),  false);
       Serial.println("_________________________");
     }
 
     if ( dht0.readTemperature() > 0 ) {
+      Serial.println("6: " + String(dht0.readTemperature()));
       senden("Temperatur"+ID+"Sensor6", dht0.readTemperature(),  true);
       senden("Luftfeutigkeit"+ID+"Sensor6", dht0.readHumidity(),  false);
       Serial.println("_________________");
     }
 
-
-    //ESP.deepSleep(60e6);
-    
-    //delay(60000);
-    //delay(5000);//5s
   }
   
 
-  ESP.deepSleep(300e6);
-    delay(5000);
-  Serial.print("deepSleepend");
+digitalWrite(LED_BUILTIN, HIGH);
+  //ESP.deepSleep(30e6);
+    delay(300*1000);
+  Serial.println("deepSleepend");
   
 
 }
